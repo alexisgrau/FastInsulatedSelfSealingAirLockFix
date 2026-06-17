@@ -1,0 +1,22 @@
+# ---- Build output ----
+bin/
+obj/
+
+# ---- Visual Studio / Rider ----
+.vs/
+.idea/
+*.user
+*.suo
+*.userprefs
+
+# ---- Mod deploy folder ----
+# The mod's own compiled assembly is produced by the build and copied into mod/.
+# It is a build artifact, so it is not tracked. PLib.dll IS tracked (it is a
+# redistributed runtime dependency the mod needs to ship).
+mod/FastInsulatedSelfSealingAirLockFix.dll
+
+# ---- Optional local copies of the game's reference assemblies ----
+lib/
+
+# ---- Release archives (attached to GitHub Releases, not tracked in the repo) ----
+*.zip

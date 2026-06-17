@@ -1,0 +1,3 @@
+title: "Fast Insulated Self Sealing Air Lock (fix)"
+description: "Fix for game build U59 (SimMessages.SetCellProperties signature change). Same building ID as the original - disable the original Steam mod before enabling this one."
+staticID: me.neavo.FastInsulatedSelfSealingAirLockFix

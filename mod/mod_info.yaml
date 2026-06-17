@@ -1,0 +1,4 @@
+supportedContent: VANILLA_ID, EXPANSION1_ID
+minimumSupportedBuild: 596100
+APIVersion: 2
+version: 0.2.1_fix_20260618

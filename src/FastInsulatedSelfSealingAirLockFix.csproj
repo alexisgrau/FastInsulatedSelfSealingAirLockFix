@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Release</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <OutputType>Library</OutputType>
+    <ProjectGuid>{E4B3F20B-4277-4FFF-BF82-EC23B25D0CCA}</ProjectGuid>
+    <RootNamespace>FastInsulatedSelfSealingAirLock</RootNamespace>
+    <AssemblyName>FastInsulatedSelfSealingAirLockFix</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <LangVersion>latest</LangVersion>
+    <!-- Build artifacts are kept inside the project folder and git-ignored. -->
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <!--
+    Path to Oxygen Not Included's managed assemblies. Defaults to a standard
+    Steam install on the D: drive. If yours is elsewhere, either edit the value
+    below or build with:  msbuild /p:OxygenManagedDir="X:\...\Managed"
+  -->
+  <PropertyGroup>
+    <OxygenManagedDir Condition=" '$(OxygenManagedDir)' == '' ">D:\Program Files (x86)\Steam\steamapps\common\OxygenNotIncluded\OxygenNotIncluded_Data\Managed</OxygenManagedDir>
+  </PropertyGroup>
+
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+    <Optimize>true</Optimize>
+    <DebugType>none</DebugType>
+    <DefineConstants>TRACE</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <Optimize>false</Optimize>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+  </PropertyGroup>
+
+  <!-- Game assemblies. <Private>false</Private> = do not copy them to the output. -->
+  <ItemGroup>
+    <Reference Include="0Harmony">
+      <HintPath>$(OxygenManagedDir)\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(OxygenManagedDir)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp-firstpass">
+      <HintPath>$(OxygenManagedDir)\Assembly-CSharp-firstpass.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>$(OxygenManagedDir)\Newtonsoft.Json.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(OxygenManagedDir)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- PLib ships inside the mod folder and is referenced from there. -->
+    <Reference Include="PLib">
+      <HintPath>$(MSBuildProjectDirectory)\..\mod\PLib.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="AnimFix_OnPrefabInit.cs" />
+    <Compile Include="Db_Initialize.cs" />
+    <Compile Include="Door_OnCleanUp.cs" />
+    <Compile Include="Door_SetSimState.cs" />
+    <Compile Include="FastInsulatedSelfSealingAirLockConfig.cs" />
+    <Compile Include="ModStrings.cs" />
+    <Compile Include="OnLoad.cs" />
+    <Compile Include="Options.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+
+  <!--
+    After a successful build, drop the compiled DLL into ..\mod\ so that folder
+    is always a complete, ready-to-copy mod (assets + yaml + dll).
+  -->
+  <Target Name="DeployToModFolder" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(MSBuildProjectDirectory)\..\mod" SkipUnchangedFiles="false" />
+    <Message Importance="high" Text="Deployed $(TargetFileName) to the 'mod' folder. Copy that folder into ...\Klei\OxygenNotIncluded\mods\local\ to install." />
+  </Target>
+</Project>
